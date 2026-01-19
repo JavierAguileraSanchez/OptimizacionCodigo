@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Detalle</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-list>
+    <ion-item *ngFor="let c of comments$ | async">
+      <ion-label class="ion-text-wrap">
+        <b>{{ c.name }}</b>
+        <div>{{ c.email }}</div>
+        <div>{{ c.body }}</div>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-button expand="block" (click)="back()">Volver</ion-button>
+
+</ion-content>

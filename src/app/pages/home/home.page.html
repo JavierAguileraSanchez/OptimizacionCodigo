@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Social B (Optimizada)</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-item>
+    <ion-input
+      placeholder="Buscar posts"
+      [formControl]="search">
+    </ion-input>
+  </ion-item>
+
+  <ion-list>
+    <ion-item
+      *ngFor="let p of filtered$ | async; trackBy: trackById"
+      (click)="openPost(p)">
+      <ion-label class="ion-text-wrap">
+        <b>{{ p.title }}</b>
+        <div>{{ p.body }}</div>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-button expand="block" fill="outline" (click)="goSettings()">
+    Métricas
+  </ion-button>
+
+</ion-content>
